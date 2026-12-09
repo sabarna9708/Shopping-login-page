@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaStore | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body data-page="admin">
+
+    <div class="dashboard-background">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon small-icon">✦</div>
+            <h2>Nova<span>Store</span></h2>
+        </div>
+
+        <div class="nav-right">
+            <span class="admin-label">ADMIN PANEL</span>
+            <button onclick="logout()" class="logout-button">Logout ↗</button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="welcome-section">
+            <div>
+                <span class="eyebrow">CONTROL CENTER</span>
+                <h1>Welcome, Admin 👋</h1>
+                <p>Manage your store, products and customers from one place.</p>
+            </div>
+            <div class="welcome-decoration">✧</div>
+        </section>
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple-icon">▣</div>
+                <p>Total Products</p>
+                <h2 id="totalProducts">0</h2>
+                <span>Products in your store</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue-icon">♙</div>
+                <p>Registered Customers</p>
+                <h2 id="totalUsers">0</h2>
+                <span>Customer accounts</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon pink-icon">◈</div>
+                <p>Low Stock Products</p>
+                <h2 id="lowStock">0</h2>
+                <span>Products with stock below 5</span>
+            </div>
+
+        </section>
+
+        <!-- ADD PRODUCT -->
+        <section class="panel form-panel">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">INVENTORY</span>
+                    <h2>Add New Product</h2>
+                    <p>Add a product to your shopping store.</p>
+                </div>
+                <div class="heading-icon">＋</div>
+            </div>
+
+            <form id="productForm" class="product-form">
+
+                <div class="form-field">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName"
+                           placeholder="Enter product name" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="category">Category</label>
+                    <input type="text" id="category"
+                           placeholder="Enter category">
+                </div>
+
+                <div class="form-field full-field">
+                    <label for="description">Product Description</label>
+                    <input type="text" id="description"
+                           placeholder="Describe your product">
+                </div>
+
+                <div class="form-field">
+                    <label for="price">Price (₹)</label>
+                    <input type="number" id="price"
+                           placeholder="Enter price" min="0.01"
+                           step="0.01" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="stock">Available Stock</label>
+                    <input type="number" id="stock"
+                           placeholder="Enter stock" min="0" required>
+                </div>
+
+                <div class="form-field full-field">
+                    <label for="imageUrl">Product Image URL</label>
+                    <input type="url" id="imageUrl"
+                           placeholder="Paste an image URL (optional)">
+                </div>
+
+                <div class="full-field">
+                    <button type="submit" class="primary-button">
+                        + Add Product
+                    </button>
+                </div>
+
+            </form>
+
+            <p id="adminMessage" class="status-message"></p>
+        </section>
+
+        <!-- PRODUCT TABLE -->
+        <section class="panel table-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">STORE INVENTORY</span>
+                    <h2>Manage Products</h2>
+                    <p>View, edit and delete your products.</p>
+                </div>
+                <div class="heading-icon">▤</div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- REGISTERED USERS -->
+        <section class="panel table-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">CUSTOMER MANAGEMENT</span>
+                    <h2>Registered Customers</h2>
+                    <p>Customer accounts registered in your database.</p>
+                </div>
+                <div class="heading-icon">♙</div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Full Name</th>
+                            <th>Email Address</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

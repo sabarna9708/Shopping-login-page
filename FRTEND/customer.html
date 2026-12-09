@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaStore | Shopping</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body data-page="customer">
+
+    <div class="dashboard-background">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon small-icon">✦</div>
+            <h2>Nova<span>Store</span></h2>
+        </div>
+
+        <div class="nav-right">
+            <span class="customer-label">CUSTOMER SPACE</span>
+            <button onclick="logout()" class="logout-button">Logout ↗</button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="customer-hero">
+            <div>
+                <span class="eyebrow">YOUR PERSONAL STORE</span>
+                <h1>Discover Something Amazing ✨</h1>
+                <p>Explore our collection and find something you love.</p>
+            </div>
+            <div class="hero-symbol">✧</div>
+        </section>
+
+        <section class="shop-heading">
+            <div>
+                <span class="eyebrow">OUR COLLECTION</span>
+                <h2>Explore Products</h2>
+            </div>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" id="searchProduct"
+                       placeholder="Search products...">
+            </div>
+        </section>
+
+        <p id="customerMessage" class="status-message"></p>
+
+        <div id="productList" class="product-grid"></div>
+
+        <footer class="dashboard-footer">
+            Made for a better shopping experience · NovaStore
+        </footer>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Python environment
+BCKEND/venv/
+BCKEND/__pycache__/
+BCKEND/*.pyc
+
+# Environment variables
+BCKEND/.env
+
+# Backend Git backup
+BCKEND/.git-backup/
+
+# IDE
+.vscode/
+
+# Node modules
+node_modules/
