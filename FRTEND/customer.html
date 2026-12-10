@@ -1,65 +1,173 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NovaStore | Shopping</title>
+    <title>Customer Dashboard - NovaStore</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body data-page="customer">
 
-    <div class="dashboard-background">
-        <div class="glow glow-one"></div>
-        <div class="glow glow-two"></div>
-    </div>
+    <button class="menu-toggle" id="menuToggle" type="button"
+        aria-label="Open sidebar">☰</button>
 
-    <header class="navbar">
-        <div class="nav-brand">
-            <div class="brand-icon small-icon">✦</div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon small-icon">N</div>
             <h2>Nova<span>Store</span></h2>
         </div>
 
-        <div class="nav-right">
-            <span class="customer-label">CUSTOMER SPACE</span>
-            <button onclick="logout()" class="logout-button">Logout ↗</button>
+        <div class="sidebar-profile">
+            <div class="profile-avatar">C</div>
+            <div>
+                <h3 id="sidebarCustomerName">Customer</h3>
+                <p>Customer Account</p>
+            </div>
         </div>
-    </header>
 
-    <main class="dashboard">
+        <p class="sidebar-heading">SHOP MENU</p>
 
-        <section class="customer-hero">
+        <nav class="sidebar-nav">
+
+            <a href="#customer-dashboard" class="sidebar-link active"
+                data-section="customer-dashboard">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#shop-products" class="sidebar-link"
+                data-section="shop-products">
+                <span>▤</span> Shop Products
+            </a>
+
+            <a href="#search-products" class="sidebar-link"
+                data-section="search-products">
+                <span>⌕</span> Search Products
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="sidebar-logout" type="button" onclick="logout()">
+                <span>↪</span> Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <div class="main-wrapper">
+
+        <header class="top-navbar">
             <div>
-                <span class="eyebrow">YOUR PERSONAL STORE</span>
-                <h1>Discover Something Amazing ✨</h1>
-                <p>Explore our collection and find something you love.</p>
-            </div>
-            <div class="hero-symbol">✧</div>
-        </section>
-
-        <section class="shop-heading">
-            <div>
-                <span class="eyebrow">OUR COLLECTION</span>
-                <h2>Explore Products</h2>
+                <span class="top-label">CUSTOMER PANEL</span>
+                <h2>Customer Dashboard</h2>
             </div>
 
-            <div class="search-box">
-                <span>⌕</span>
-                <input type="text" id="searchProduct"
-                       placeholder="Search products...">
+            <div class="top-navbar-right">
+                <span class="customer-status">● Customer</span>
+                <button class="top-logout" type="button"
+                    onclick="logout()">Logout</button>
             </div>
-        </section>
+        </header>
 
-        <p id="customerMessage" class="status-message"></p>
+        <main class="dashboard customer-dashboard">
 
-        <div id="productList" class="product-grid"></div>
+            <!-- CUSTOMER DASHBOARD -->
+            <section class="dashboard-section active-section"
+                id="customer-dashboard">
 
-        <footer class="dashboard-footer">
-            Made for a better shopping experience · NovaStore
-        </footer>
+                <section class="customer-hero">
+                    <div>
+                        <span class="customer-label">
+                            WELCOME TO NOVASTORE
+                        </span>
+                        <h1 id="customerWelcome">
+                            Welcome, Customer
+                        </h1>
+                        <p>
+                            Explore our products and find what you need.
+                        </p>
+                    </div>
 
-    </main>
+                    <div class="hero-symbol">✦</div>
+                </section>
+
+            </section>
+
+            <!-- SHOP PRODUCTS -->
+            <section class="dashboard-section" id="shop-products">
+
+                <section class="customer-products-section">
+
+                    <div class="shop-heading">
+                        <div>
+                            <span class="customer-label">
+                                OUR COLLECTION
+                            </span>
+                            <h2>Available Products</h2>
+                            <p class="shop-description">
+                                Explore the products available in our store.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p id="shopMessage" class="status-message"
+                        role="status" aria-live="polite"></p>
+
+                    <div class="product-grid" id="productList">
+                        <p>Loading products...</p>
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- SEARCH PRODUCTS -->
+            <section class="dashboard-section" id="search-products">
+
+                <section class="customer-products-section">
+
+                    <div class="shop-heading">
+                        <div>
+                            <span class="customer-label">
+                                FIND YOUR PRODUCT
+                            </span>
+                            <h2>Search Products</h2>
+                            <p class="shop-description">
+                                Search by product name or category.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="customer-search-section">
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input type="text" id="searchProduct"
+                                placeholder="Search products by name or category...">
+                        </div>
+                    </div>
+
+                    <p id="customerMessage" class="status-message"
+                        role="status" aria-live="polite"></p>
+
+                    <div class="product-grid" id="searchProductList">
+                        <p>Loading products...</p>
+                    </div>
+
+                </section>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                © 2026 NovaStore. Customer Dashboard.
+            </footer>
+
+        </main>
+    </div>
+
 </body>
 </html>

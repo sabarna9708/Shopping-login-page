@@ -7,10 +7,10 @@ from fastapi import (
 )
 
 from fastapi.middleware.cors import CORSMiddleware
-
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 from sqlalchemy.orm import Session
+from sqlalchemy import text
 
 from database import engine, Base, get_db
 
@@ -48,7 +48,10 @@ app.add_middleware(
 security = HTTPBearer(auto_error=False)
 
 
-# Home API
+# =====================================================
+# HOME API
+# =====================================================
+
 @app.get("/")
 def home():
     return {
@@ -56,7 +59,10 @@ def home():
     }
 
 
-# Customer registration API
+# =====================================================
+# CUSTOMER REGISTRATION API
+# =====================================================
+
 @app.post("/register")
 def register(
     user: schemas.RegisterSchema,
@@ -85,12 +91,15 @@ def register(
     db.refresh(new_user)
 
     return {
-        "message": "Customer registered successfully",
+        "message": "Registration completed successfully! You can now log in.",
         "user_id": new_user.user_id
     }
 
 
-# Login API
+# =====================================================
+# LOGIN API
+# =====================================================
+
 @app.post("/login")
 def login(
     user: schemas.LoginSchema,
@@ -102,20 +111,18 @@ def login(
     ).first()
 
     if not db_user:
-
         raise HTTPException(
             status_code=401,
-            detail="Invalid email or password"
+            detail="Invalid email address"
         )
 
     if not auth.verify_password(
         user.password,
         db_user.password
     ):
-
         raise HTTPException(
             status_code=401,
-            detail="Invalid email or password"
+            detail="Incorrect password"
         )
 
     token = auth.create_access_token(
@@ -136,7 +143,10 @@ def login(
     }
 
 
-# Get current logged-in user
+# =====================================================
+# GET CURRENT LOGGED-IN USER
+# =====================================================
+
 def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
@@ -177,13 +187,15 @@ def get_current_user(
     return current_user
 
 
-# Admin permission verification
+# =====================================================
+# ADMIN PERMISSION VERIFICATION
+# =====================================================
+
 def get_admin_user(
     current_user: models.User = Depends(get_current_user)
 ):
 
     if current_user.role != "admin":
-
         raise HTTPException(
             status_code=403,
             detail="Admin access required"
@@ -192,7 +204,10 @@ def get_admin_user(
     return current_user
 
 
-# Get logged-in user details
+# =====================================================
+# GET LOGGED-IN USER DETAILS
+# =====================================================
+
 @app.get("/me", response_model=schemas.UserResponse)
 def get_me(
     current_user: models.User = Depends(get_current_user)
@@ -201,7 +216,10 @@ def get_me(
     return current_user
 
 
-# READ - View all products
+# =====================================================
+# READ - VIEW ALL PRODUCTS
+# =====================================================
+
 @app.get("/products", response_model=list[schemas.ProductResponse])
 def get_products(
     db: Session = Depends(get_db)
@@ -214,7 +232,10 @@ def get_products(
     return products
 
 
-# READ - View one product
+# =====================================================
+# READ - VIEW ONE PRODUCT
+# =====================================================
+
 @app.get("/products/{product_id}", response_model=schemas.ProductResponse)
 def get_product(
     product_id: int,
@@ -234,7 +255,10 @@ def get_product(
     return product
 
 
-# CREATE - Add product (Admin only)
+# =====================================================
+# CREATE - ADD PRODUCT (ADMIN ONLY)
+# =====================================================
+
 @app.post(
     "/products",
     response_model=schemas.ProductResponse,
@@ -257,7 +281,10 @@ def add_product(
     return new_product
 
 
-# UPDATE - Update product (Admin only)
+# =====================================================
+# UPDATE - UPDATE PRODUCT (ADMIN ONLY)
+# =====================================================
+
 @app.put(
     "/products/{product_id}",
     response_model=schemas.ProductResponse
@@ -296,7 +323,11 @@ def update_product(
     return db_product
 
 
-# DELETE - Delete product (Admin only)
+# =====================================================
+# DELETE - DELETE PRODUCT AND RENUMBER IDS
+# ADMIN ONLY
+# =====================================================
+
 @app.delete("/products/{product_id}")
 def delete_product(
     product_id: int,
@@ -304,6 +335,7 @@ def delete_product(
     admin: models.User = Depends(get_admin_user)
 ):
 
+    # Step 1: Find the product to delete
     db_product = db.query(models.Product).filter(
         models.Product.product_id == product_id
     ).first()
@@ -314,15 +346,85 @@ def delete_product(
             detail="Product not found"
         )
 
-    db.delete(db_product)
-    db.commit()
+    try:
+        # Step 2: Delete the selected product
+        db.delete(db_product)
 
-    return {
-        "message": "Product deleted successfully"
-    }
+        # Execute the deletion before renumbering
+        db.flush()
+
+        # Step 3: Get the remaining product IDs
+        remaining_ids = db.execute(
+            text("""
+                SELECT product_id
+                FROM products
+                ORDER BY product_id
+            """)
+        ).scalars().all()
+
+        # Step 4: Calculate temporary IDs
+        offset = max(remaining_ids, default=0) + len(remaining_ids) + 1
+
+        # Step 5: Move IDs to temporary unique values
+        for old_id in remaining_ids:
+            db.execute(
+                text("""
+                    UPDATE products
+                    SET product_id = :temp_id
+                    WHERE product_id = :old_id
+                """),
+                {
+                    "temp_id": old_id + offset,
+                    "old_id": old_id
+                }
+            )
+
+        # Step 6: Assign continuous IDs starting from 1
+        for new_id, old_id in enumerate(remaining_ids, start=1):
+            db.execute(
+                text("""
+                    UPDATE products
+                    SET product_id = :new_id
+                    WHERE product_id = :temp_id
+                """),
+                {
+                    "new_id": new_id,
+                    "temp_id": old_id + offset
+                }
+            )
+
+        # Step 7: Save deletion and ID changes
+        db.commit()
+
+        # Step 8: Reset AUTO_INCREMENT
+        next_id = len(remaining_ids) + 1
+
+        with engine.begin() as connection:
+            connection.execute(
+                text(
+                    f"ALTER TABLE products AUTO_INCREMENT = {next_id}"
+                )
+            )
+
+        return {
+            "message": "Product deleted and product IDs renumbered successfully",
+            "deleted_product_id": product_id,
+            "remaining_products": len(remaining_ids)
+        }
+
+    except Exception as error:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail=f"Unable to delete and renumber products: {str(error)}"
+        )
 
 
-# View all registered users (Admin only)
+# =====================================================
+# VIEW ALL REGISTERED USERS (ADMIN ONLY)
+# =====================================================
+
 @app.get("/users", response_model=list[schemas.UserResponse])
 def get_users(
     db: Session = Depends(get_db),

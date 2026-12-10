@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NovaStore | Login</title>
+
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -27,7 +28,9 @@
 
         <div class="auth-grid">
 
+            <!-- LOGIN SECTION -->
             <section class="form-box auth-card">
+
                 <div class="card-heading">
                     <span class="eyebrow">WELCOME BACK</span>
                     <h2>Sign In</h2>
@@ -35,21 +38,41 @@
                 </div>
 
                 <form id="loginForm">
+
                     <label for="loginEmail">Email Address</label>
-                    <input type="email" id="loginEmail"
-                           placeholder="Enter your email" required>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="example@gmail.com"
+                        pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
+                        title="Enter a valid email address, such as example@gmail.com"
+                        autocomplete="email"
+                        required
+                    >
 
                     <label for="loginPassword">Password</label>
-                    <input type="password" id="loginPassword"
-                           placeholder="Enter your password" required>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter password (minimum 8 characters)"
+                        minlength="8"
+                        autocomplete="current-password"
+                        required
+                    >
 
                     <button type="submit" class="primary-button">
                         Sign In <span>→</span>
                     </button>
+
                 </form>
+
             </section>
 
+            <!-- REGISTRATION SECTION -->
             <section class="form-box auth-card register-card">
+
                 <div class="card-heading">
                     <span class="eyebrow">JOIN NOVASTORE</span>
                     <h2>Create Account</h2>
@@ -57,33 +80,58 @@
                 </div>
 
                 <form id="registerForm">
+
                     <label for="registerName">Full Name</label>
-                    <input type="text" id="registerName"
-                           placeholder="Enter your full name" required>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
 
                     <label for="registerEmail">Email Address</label>
-                    <input type="email" id="registerEmail"
-                           placeholder="Enter your email" required>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="example@gmail.com"
+                        pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
+                        title="Enter a valid email address, such as example@gmail.com"
+                        autocomplete="email"
+                        required
+                    >
 
                     <label for="registerPassword">Password</label>
-                    <input type="password" id="registerPassword"
-                           placeholder="Minimum 8 characters"
-                           minlength="8" required>
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Minimum 8 characters"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
 
                     <button type="submit" class="secondary-button">
                         Create Account <span>→</span>
                     </button>
+
                 </form>
+
             </section>
 
         </div>
 
-        <p id="message" class="auth-message"></p>
+        <!-- SUCCESS AND ERROR MESSAGES -->
+        <p id="message" class="auth-message" role="status" aria-live="polite"></p>
 
         <footer class="login-footer">
             © 2026 NovaStore | Shopping Management System
         </footer>
 
     </main>
+
 </body>
 </html>
